@@ -1,10 +1,12 @@
 <?php
+// App/Controllers/HomeController.php
+
+require_once __DIR__ . '/../Core/Session.php';
+
 class HomeController
 {
     public function index()
     {
-        require_once __DIR__ . '/../Core/Session.php';
-
         if (!session_is_logged()) {
             header('Location: /login');
             exit;

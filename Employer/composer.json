@@ -1,0 +1,15 @@
+{
+    "name": "ayan/employer",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Ayan"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "dompdf/dompdf": "^3.1",
+        "phpmailer/phpmailer": "^7.1"
+    }
+}

@@ -1,6 +1,8 @@
 <?php
+// App/Controllers/LoginController.php
+
 require_once __DIR__ . '/../Model/Login.php';
-require_once __DIR__ . '/../Core/Session.php';
+require_once __DIR__ . '/../Core/Session.php';  // ← Seulement Session.php
 
 class LoginController
 {
@@ -73,5 +75,12 @@ class LoginController
         }
 
         require_once __DIR__ . '/../View/Login/Login.php';
+    }
+
+    public function logout()
+    {
+        session_destroy_user();
+        header('Location: /login');
+        exit;
     }
 }

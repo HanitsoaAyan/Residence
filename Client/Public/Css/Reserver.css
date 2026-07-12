@@ -1,9 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+/* ── PAGE ── */
 .reservation-page {
     min-height: 100vh;
     padding: 120px 40px 60px;
     background: var(--dark);
 }
 
+/* ── TITRE ── */
 .resa-title {
     text-align: center;
     margin-bottom: 56px;
@@ -29,7 +33,7 @@
     color: var(--off-white);
 }
 
-/* Cards */
+/* ── CARDS ── */
 .resa-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -37,7 +41,6 @@
     max-width: 1100px;
     margin: 0 auto;
 }
-
 .resa-card {
     background: var(--dark-2);
     border: 1px solid var(--border);
@@ -88,11 +91,11 @@
     text-transform: uppercase;
 }
 
-/* Formulaires */
+/* ── FORMULAIRE WRAP ── */
 .resa-form-wrap {
-    max-width: 560px;
+    max-width: 620px;
     margin: 0 auto;
-    animation: heroFadeUp 0.4s ease both;
+    animation: cardReveal 0.4s ease both;
 }
 .resa-form-wrap h2 {
     font-family: var(--font-display);
@@ -112,77 +115,220 @@
     margin-bottom: 24px;
     padding: 0;
     text-transform: uppercase;
+    transition: color 0.2s;
 }
-.resa-back:hover {
-    color: var(--gold);
-}
+.resa-back:hover { color: var(--gold); }
+
+/* ── FORM GROUPS ── */
 .resa-form .form-group {
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
+.resa-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
 .resa-form label {
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--text-body);
+    color: var(--gold);
+    opacity: 0.85;
 }
 .resa-form input,
 .resa-form select {
-    background: var(--dark-3);
-    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
     color: var(--off-white);
     padding: 12px 16px;
-    border-radius: 4px;
+    border-radius: 3px;
     font-family: var(--font-body);
     font-size: 0.95rem;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
 }
+.resa-form input::placeholder { color: rgba(245,240,232,0.25); }
 .resa-form input:focus,
 .resa-form select:focus {
     border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
 }
-.resa-form select option {
-    background: var(--dark-3);
+.resa-form input[readonly] {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
-.btn-primary {
-    margin-top: 12px;
-    display: inline-block;
-    padding: 14px 36px;
-    background: var(--gold);
-    color: var(--dark);
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    border: none;
-    border-radius: 3px;
+.resa-form select option { background: var(--dark-3); }
+.resa-form small {
+    font-size: 0.72rem;
+    color: var(--text-body);
+    opacity: 0.6;
+}
+
+/* ── SERVICE ITEMS (checkboxes) ── */
+.service-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s, background 0.2s;
+}
+.service-item:hover {
+    border-color: rgba(201,168,76,0.35);
+    background: rgba(201,168,76,0.04);
+}
+.service-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--gold);
     cursor: pointer;
-    transition: background 0.25s, transform 0.15s;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    flex-shrink: 0;
 }
-.btn-primary:hover {
-    background: var(--gold-light);
-    transform: translateY(-1px);
+.service-item input[type="checkbox"]:focus {
+    box-shadow: none;
+    border: none;
 }
+.service-item label {
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--off-white);
+    opacity: 1;
+    cursor: pointer;
+    line-height: 1.4;
+}
+.service-item input[type="number"] {
+    width: 70px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* ── SECTION LABEL (Both) ── */
 .form-section-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--gold-light);
     border-bottom: 1px solid var(--border);
     padding-bottom: 8px;
     margin-bottom: 20px;
 }
+
+/* ── BOUTON ── */
+.btn-primary {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px 36px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s;
+}
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+    z-index: -1;
+}
+.btn-primary:hover { color: var(--dark); }
+.btn-primary:hover::before { transform: scaleX(1); }
+
+/* ── MESSAGES ── */
+.erreur {
+    background: rgba(220,80,80,0.12);
+    border: 1px solid rgba(220,80,80,0.35);
+    color: #f08080;
+    font-size: 0.85rem;
+    padding: 12px 16px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+    text-align: center;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.succes {
+    background: rgba(80,180,120,0.12);
+    border: 1px solid rgba(80,180,120,0.35);
+    color: #80e0a0;
+    font-size: 0.85rem;
+    padding: 12px 16px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+    text-align: center;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ── UTILITAIRES ── */
 .hidden { display: none; }
 
+/* ── RESPONSIVE ── */
 @media (max-width: 768px) {
-    .resa-cards {
-        grid-template-columns: 1fr;
-    }
-    .reservation-page {
-        padding: 100px 20px 40px;
-    }
+    .resa-cards { grid-template-columns: 1fr; }
+    .resa-form .form-row { grid-template-columns: 1fr; }
+    .reservation-page { padding: 100px 20px 40px; }
+    .service-item { grid-template-columns: auto 1fr; }
+    .service-item input[type="number"] { grid-column: 2; }
+}
+
+.erreur, .succes {
+    position: fixed;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    padding: 16px 28px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    animation: toastIn 0.3s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.erreur {
+    background: rgba(220,80,80,0.15);
+    border: 1px solid rgba(220,80,80,0.4);
+    color: #f08080;
+}
+.succes {
+    background: rgba(80,180,120,0.15);
+    border: 1px solid rgba(80,180,120,0.4);
+    color: #80e0a0;
+}
+.erreur.fade-out, .succes.fade-out {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
 }

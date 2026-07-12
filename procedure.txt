@@ -1,0 +1,49 @@
+Fonctionnalités à implémenter pour Admin
+1. Dashboard Admin
+Vue d'ensemble des statistiques
+
+Nombre total d'utilisateurs, logements, services, réservations
+
+Graphiques simples des données
+
+2. Gestion des Utilisateurs (CRUD)
+Voir la liste de tous les utilisateurs
+
+Ajouter un utilisateur (client, employer, admin)
+
+Modifier un utilisateur
+
+Supprimer un utilisateur
+
+Filtrer par rôle (client, employer, admin, directeur)
+
+3. Gestion des Logements (CRUD)
+Voir tous les logements
+
+Ajouter un logement
+
+Modifier un logement (prix, statut, capacité)
+
+Supprimer un logement
+
+Voir le statut (disponible, occupé)
+
+4. Gestion des Services (CRUD)
+Voir tous les services
+
+Ajouter un service
+
+Modifier un service (prix, horaire, statut)
+
+Supprimer un service
+
+5. Gestion des Réservations
+Voir toutes les réservations
+
+Voir les détails d'une réservation
+
+Filtrer par statut (en attente, confirmée, refusée, annulée, terminée)
+
+Voir les paiements associés
+
+

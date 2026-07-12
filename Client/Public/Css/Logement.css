@@ -137,6 +137,335 @@ header {
   box-shadow: 0 4px 22px rgba(201,168,76,0.45);
 }
 .nav .login p { margin: 0; }
+
+/* ─── DROPDOWN USER ─── */
+.nav-user-dropdown {
+  position: relative;
+}
+
+.nav-username {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 3px;
+  transition: border-color 0.25s, background 0.25s;
+  white-space: nowrap;
+}
+.nav-username:hover {
+  border-color: var(--border);
+  background: var(--gold-dim);
+}
+.nav-username .avatar {
+  width: 28px;
+  height: 28px;
+  background: var(--gold-dim);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  flex-shrink: 0;
+}
+.dropdown-arrow {
+  font-size: 0.65rem;
+  opacity: 0.6;
+  transition: transform 0.25s;
+}
+.nav-username.open .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* ─── DROPDOWN MENU (fond sombre garanti) ─── */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  background-color: var(--dark-2) !important;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  min-width: 210px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.05);
+  z-index: 300;
+  overflow: hidden;
+  animation: dropdownReveal 0.2s ease both;
+}
+.dropdown-menu.show { display: block; }
+
+/* Header du dropdown */
+.dropdown-header {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--dark-3) !important;
+}
+.dropdown-header .dropdown-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--off-white) !important;
+}
+.dropdown-header .dropdown-section {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+/* Items */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: var(--text-body) !important;
+  background-color: var(--dark-2) !important;
+  text-decoration: none;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, color 0.2s;
+}
+.dropdown-item svg {
+  opacity: 0.7;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+.dropdown-item:hover {
+  background-color: var(--gold-dim) !important;
+  color: var(--gold-light) !important;
+}
+.dropdown-item:hover svg { opacity: 1; }
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+.dropdown-logout {
+  color: rgba(240,128,128,0.8) !important;
+  background-color: var(--dark-2) !important;
+}
+.dropdown-logout:hover {
+  background-color: rgba(220,80,80,0.1) !important;
+  color: #f08080 !important;
+}
+.dropdown-logout svg { color: #f08080; }
+
+@keyframes dropdownReveal {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+    z-index: 400;
+    transition: opacity 0.3s;
+}
+.sidebar-overlay.show { display: block; }
+
+.sidebar {
+    position: fixed;
+    top: 0; right: 0;
+    width: 380px;
+    height: 100vh;
+    background: var(--dark-2);
+    border-left: 1px solid var(--border);
+    z-index: 500;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    box-shadow: -16px 0 48px rgba(0,0,0,0.5);
+}
+.sidebar.open { transform: translateX(0); }
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--dark-2);
+    z-index: 1;
+}
+.sidebar-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold-light);
+}
+.sidebar-close {
+    background: none;
+    border: none;
+    color: var(--text-body);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 3px;
+    transition: color 0.2s, background 0.2s;
+}
+.sidebar-close:hover {
+    color: var(--off-white);
+    background: rgba(255,255,255,0.05);
+}
+
+/* ─── PANEL PROFIL ─── */
+.sidebar-panel { padding: 28px 24px; }
+.sidebar-panel.hidden { display: none; }
+
+.sidebar-avatar {
+    width: 64px; height: 64px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin: 0 auto 16px;
+}
+.sidebar-fullname {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--off-white);
+    margin-bottom: 4px;
+}
+.sidebar-role {
+    text-align: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 28px;
+}
+.sidebar-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.sidebar-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+}
+.sidebar-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.75;
+}
+.sidebar-value {
+    font-size: 0.92rem;
+    color: var(--off-white);
+}
+
+/* ─── PANEL RESERVATIONS ─── */
+.resa-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+}
+.resa-item:hover { border-color: var(--border); }
+
+.resa-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.resa-item-num {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--text-body);
+}
+.resa-statut {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+.resa-statut-en-attente {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.3);
+}
+.resa-statut-confirmé {
+    background: rgba(80,180,120,0.12);
+    color: #80e0a0;
+    border: 1px solid rgba(80,180,120,0.3);
+}
+.resa-statut-refusé {
+    background: rgba(220,80,80,0.12);
+    color: #f08080;
+    border: 1px solid rgba(220,80,80,0.3);
+}
+.resa-item-logement {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--off-white);
+    margin-bottom: 6px;
+}
+.resa-item-dates {
+    font-size: 0.84rem;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+}
+.resa-item-footer {
+    font-size: 0.76rem;
+    color: var(--text-body);
+    opacity: 0.7;
+}
+
+.sidebar-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-body);
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
 /* ─── MAIN ─── */
 main {
   padding: 100px 60px 60px;
@@ -425,6 +754,10 @@ main {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 16px;
   }
+}
+
+@media (max-width: 480px) {
+    .sidebar { width: 100vw; }
 }
 
 @media (max-width: 600px) {
