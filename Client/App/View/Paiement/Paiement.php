@@ -20,7 +20,7 @@
                 <span class="paiement-badge">
                     <i class="fas fa-lock"></i> Paiement sécurisé
                 </span>
-                <h1>💳 Finaliser votre paiement</h1>
+                <h1>Finaliser votre paiement</h1>
                 <p class="subtitle">Choisissez votre mode de paiement pour confirmer votre réservation</p>
             </div>
 
@@ -155,6 +155,47 @@
                         <p id="paymentInstructions"></p>
                     </div>
                 </div>
+
+                <!-- Champs Carte bancaire -->
+                <div id="fields-carte" class="payment-extra-fields" style="display:none;">
+                    <div class="form-group">
+                        <label>Banque</label>
+                        <input type="text" id="carte-banque" placeholder="Ex: BOA, BNI, BFV...">
+                    </div>
+                    <div class="form-group">
+                        <label>Numéro de compte</label>
+                        <input type="text" id="carte-numero" placeholder="XXXX XXXX XXXX XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label>Nom du titulaire</label>
+                        <input type="text" id="carte-nom" placeholder="Nom complet sur la carte">
+                    </div>
+                </div>
+
+                <!-- Champs Mobile Money -->
+                <div id="fields-mobile" class="payment-extra-fields" style="display:none;">
+                    <div class="form-group">
+                        <label>Opérateur</label>
+                        <input type="text" id="mobile-operateur" placeholder="Ex: Orange Money, Mvola, Airtel Money">
+                    </div>
+                    <div class="form-group">
+                        <label>Numéro Mobile Money</label>
+                        <input type="text" id="mobile-numero" placeholder="034 XX XXX XX">
+                    </div>
+                    <div class="form-group">
+                        <label>Nom du titulaire</label>
+                        <input type="text" id="mobile-nom" placeholder="Nom complet">
+                    </div>
+                </div>
+
+                <!-- Espèces : rien à remplir -->
+                <div id="fields-especes" class="payment-extra-fields" style="display:none;">
+                    <p class="payment-wait-msg">
+                        <i class="fas fa-hourglass-half"></i>
+                        Veuillez vous présenter à la réception avec le montant indiqué. Un membre de notre équipe vous attend.
+                    </p>
+                </div>
+
                 <button class="btn-confirmer-paiement" onclick="confirmerPaiement()">
                     <i class="fas fa-check"></i> Confirmer le paiement
                 </button>
@@ -197,42 +238,42 @@
 
         function choisirPaiement(mode) {
             selectedMode = mode;
-            
-            // Mettre à jour les styles des boutons
+
             document.querySelectorAll('.payment-option').forEach(btn => btn.classList.remove('selected'));
             document.getElementById('opt-' + mode).classList.add('selected');
-            
+
+            document.querySelectorAll('.payment-extra-fields').forEach(el => el.style.display = 'none');
+            document.getElementById('fields-' + mode).style.display = 'block';
+
             const details = document.getElementById('paymentDetails');
             const instructions = document.getElementById('paymentInstructions');
             const title = document.getElementById('paymentTitle');
-            
+
             const options = {
                 'carte': {
-                    title: '💳 Paiement par carte bancaire',
-                    instructions: 'Vous allez être redirigé vers une page sécurisée pour saisir les informations de votre carte bancaire. Aucune donnée n\'est stockée sur notre site.'
+                    title: 'Paiement par carte bancaire',
+                    instructions: 'Renseignez les informations de votre carte pour finaliser le paiement.'
                 },
                 'mobile': {
-                    title: '📱 Paiement Mobile Money',
-                    instructions: 'Un code de confirmation vous sera envoyé par SMS. Entrez-le sur la page suivante pour valider le paiement.'
+                    title: 'Paiement Mobile Money',
+                    instructions: 'Renseignez votre numéro Mobile Money et votre nom pour valider le paiement.'
                 },
                 'especes': {
-                    title: '💰 Paiement en espèces',
-                    instructions: 'Veuillez vous présenter à la réception de la résidence avec le montant indiqué pour finaliser votre paiement. Nos horaires d\'accueil : 8h - 20h.'
+                    title: 'Paiement en espèces',
+                    instructions: 'Aucune information n\'est requise. Rendez-vous à la réception pour régler.'
                 }
             };
-            
+
             const option = options[mode] || options['carte'];
             title.textContent = option.title;
             instructions.textContent = option.instructions;
             details.style.display = 'block';
-            
-            // Scroll vers les détails
+
             details.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function confirmerPaiement() {
             if (!selectedMode) {
-                // Animation d'erreur
                 document.querySelector('.payment-options').style.border = '2px solid #e74c3c';
                 setTimeout(() => {
                     document.querySelector('.payment-options').style.border = 'none';
@@ -240,36 +281,61 @@
                 alert('Veuillez choisir un mode de paiement.');
                 return;
             }
-            
+
+            let numero_compte = '';
+            let nom_titulaire = '';
+            let etablissement = '';
+
+            if (selectedMode === 'carte') {
+                etablissement = document.getElementById('carte-banque').value.trim();
+                numero_compte = document.getElementById('carte-numero').value.trim();
+                nom_titulaire = document.getElementById('carte-nom').value.trim();
+                if (!etablissement || !numero_compte || !nom_titulaire) {
+                    alert('Veuillez renseigner la banque, le numéro de compte et le nom du titulaire.');
+                    return;
+                }
+            } else if (selectedMode === 'mobile') {
+                etablissement = document.getElementById('mobile-operateur').value.trim();
+                numero_compte = document.getElementById('mobile-numero').value.trim();
+                nom_titulaire = document.getElementById('mobile-nom').value.trim();
+                if (!etablissement || !numero_compte || !nom_titulaire) {
+                    alert('Veuillez renseigner l\'opérateur, votre numéro et votre nom.');
+                    return;
+                }
+            }
+
             const btn = document.querySelector('.btn-confirmer-paiement');
             const originalText = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Traitement en cours...';
             btn.disabled = true;
-            
+
+            const params = new URLSearchParams({
+                id_reservation: idReservation,
+                mode_paiement: selectedMode,
+                numero_compte: numero_compte,
+                nom_titulaire: nom_titulaire,
+                etablissement: etablissement
+            });
+
             fetch('/api/payer', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: 'id_reservation=' + idReservation + '&mode_paiement=' + selectedMode
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
             })
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    // Afficher le modal de succès
                     document.getElementById('modalMessage').textContent = data.message;
-                    document.getElementById('modalAmount').textContent = 
+                    document.getElementById('modalAmount').textContent =
                         'Montant : ' + new Intl.NumberFormat('fr-FR').format(data.montant) + ' Ar';
                     document.getElementById('confirmationModal').style.display = 'flex';
-                    
-                    // Cacher les détails de paiement
                     document.getElementById('paymentDetails').style.display = 'none';
                 } else {
-                    alert('❌ ' + data.message);
+                    alert(data.message);
                 }
             })
-            .catch(error => {
-                alert('❌ Erreur de connexion au serveur. Veuillez réessayer.');
+            .catch(() => {
+                alert('Erreur de connexion au serveur. Veuillez réessayer.');
             })
             .finally(() => {
                 btn.innerHTML = originalText;
@@ -280,6 +346,7 @@
         function annulerPaiement() {
             document.getElementById('paymentDetails').style.display = 'none';
             document.querySelectorAll('.payment-option').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('.payment-extra-fields').forEach(el => el.style.display = 'none');
             selectedMode = null;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -289,7 +356,6 @@
             window.location.href = '/home';
         }
 
-        // Fermer le modal en cliquant en dehors
         window.onclick = function(event) {
             const modal = document.getElementById('confirmationModal');
             if (event.target === modal) {
@@ -297,7 +363,6 @@
             }
         }
 
-        // Animation au chargement
         document.addEventListener('DOMContentLoaded', function() {
             const container = document.querySelector('.paiement-container');
             container.style.opacity = '0';

@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="/Css/Rapport.css">
 </head>
 <body>
-    <?php require_once APP_ROOT . '/App/View/Partials/Navbar.php'; ?>
 
     <main class="main-content">
         <div class="compose-container">

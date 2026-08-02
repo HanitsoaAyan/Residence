@@ -576,3 +576,115 @@
         text-align: left;
     }
 }
+/* ─── CHAMPS DE SAISIE (Banque / Mobile Money) ─── */
+.payment-extra-fields {
+    margin: 20px 0 24px;
+    padding: 22px 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    animation: slideDown 0.35s ease;
+}
+
+.payment-extra-fields .form-group {
+    margin-bottom: 18px;
+}
+
+.payment-extra-fields .form-group:last-child {
+    margin-bottom: 0;
+}
+
+.payment-extra-fields label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 8px;
+}
+
+.payment-extra-fields input[type="text"],
+.payment-extra-fields input[type="tel"],
+.payment-extra-fields select {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #f5f0e8;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    box-sizing: border-box;
+}
+
+.payment-extra-fields input::placeholder {
+    color: rgba(255, 255, 255, 0.28);
+}
+
+.payment-extra-fields input:hover,
+.payment-extra-fields select:hover {
+    border-color: rgba(201, 168, 76, 0.35);
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.payment-extra-fields input:focus,
+.payment-extra-fields select:focus {
+    border-color: #c9a84c;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Select opérateur (si tu passes en <select>) */
+.payment-extra-fields select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c9a84c' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+.payment-extra-fields select option {
+    background: #1a1a1a;
+    color: #f5f0e8;
+}
+
+/* Message espèces */
+.payment-wait-msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    background: rgba(201, 168, 76, 0.06);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.payment-wait-msg i {
+    color: #c9a84c;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 560px) {
+    .payment-extra-fields.fields-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 18px;
+    }
+
+    .payment-extra-fields.fields-grid .form-group {
+        margin-bottom: 0;
+    }
+
+    .payment-extra-fields.fields-grid .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+}

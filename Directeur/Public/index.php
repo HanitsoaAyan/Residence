@@ -1,36 +1,96 @@
 <?php
 $root = dirname(__DIR__);
+define('APP_ROOT', $root);  
 
-require_once $root . '/App/Controllers/LoginController.php';
+require_once $root . '/App/Core/Session.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$controller = new LoginController();
+$method = $_SERVER['REQUEST_METHOD'];
 
 switch ($uri) 
 {
     case '/':
+        if (session_is_logged()) 
+        {
+            $user = session_get_user();
+            if ($user['Section'] === 'directeur') 
+            {
+                header('Location: /directeur/dashboard');
+                exit;
+            }
+        }
+        header('Location: /login');
+        exit;
+        break;
+
     case '/login':
-        $controller->index();
+        require_once $root . '/Controllers/LoginController.php';
+        (new LoginController())->index();
         break;
 
     case '/login/authenticate':
-        $controller->authenticate();
+        require_once $root . '/Controllers/LoginController.php';
+        (new LoginController())->authenticate();
         break;
 
     case '/logout':
-        $controller->logout();
+        require_once $root . '/Controllers/LoginController.php';
+        (new LoginController())->logout();
         break;
 
     case '/directeur/dashboard':
-        require_once $root . '/Controllers/DashboardController.php';  
-        $dashController = new DashboardController();
-        $dashController->directeur();
+        session_require_login();
+        if (!session_has_access(['directeur'])) 
+        {
+            header('Location: /login');
+            exit;
+        }
+        require_once $root . '/Controllers/DashboardController.php';
+        (new DashboardController())->directeur();
         break;
 
     case '/directeur/budget':
-        require_once $root . '/Controllers/BudgetController.php';  
-        $budgetController = new BudgetController();
-        $budgetController->index();
+        session_require_login();
+        if (!session_has_access(['directeur'])) 
+        {
+            header('Location: /login');
+            exit;
+        }
+        require_once $root . '/Controllers/BudgetController.php';
+        (new BudgetController())->index();
+        break;
+
+    case '/directeur/rapport':
+        session_require_login();
+        if (!session_has_access(['directeur'])) 
+        {
+            header('Location: /login');
+            exit;
+        }
+        require_once $root . '/Controllers/RapportDirecteurController.php';
+        (new RapportDirecteurController())->index();
+        break;
+
+    case '/directeur/rapport/voir':
+        session_require_login();
+        if (!session_has_access(['directeur'])) 
+        {
+            header('Location: /login');
+            exit;
+        }
+        require_once $root . '/Controllers/RapportDirecteurController.php';
+        (new RapportDirecteurController())->voir();
+        break;
+
+    case '/directeur/rapport/envoyer':
+        session_require_login();
+        if (!session_has_access(['directeur'])) 
+        {
+            header('Location: /login');
+            exit;
+        }
+        require_once $root . '/Controllers/RapportDirecteurController.php';
+        (new RapportDirecteurController())->envoyer();
         break;
 
     default:

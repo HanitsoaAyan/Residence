@@ -119,7 +119,8 @@ switch ($uri)
         if ($method === 'POST') 
         {
             session_require_login();
-            if (!session_has_access(['admin'])) {
+            if (!session_has_access(['admin'])) 
+            {
                 header('Location: /login');
                 exit;
             }
@@ -194,6 +195,17 @@ switch ($uri)
         }
         require_once $root . '/Controllers/ReservationController.php';
         (new ReservationController())->details();
+        break;
+
+    case '/admin/factures':
+        session_require_login();
+        if (!session_has_access(['admin'])) 
+        {
+            header('Location: /login');
+            exit;
+        }
+        require_once $root . '/Controllers/FactureController.php';
+        (new FactureController())->index();
         break;
 
     default:

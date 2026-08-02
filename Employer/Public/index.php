@@ -115,23 +115,47 @@ switch ($uri) {
         }
         break;
 
-    case '/rapports':
-        session_require_login();
-        if (!session_has_access(['admin', 'directeur'])) {
-            header('Location: /login');
-            exit;
+
+    case '/rapport':
+        require_once $root . '/Controller/RapportController.php';
+        (new RapportController())->index();
+        break;
+
+    case '/rapport/selection':
+        require_once $root . '/Controller/RapportController.php';
+        (new RapportController())->selection();
+        break;
+
+    case '/rapport/choisir':
+        if ($method === 'POST') {
+            require_once $root . '/Controller/RapportController.php';
+            (new RapportController())->choisir();
         }
-        require_once $root . '/View/Rapport/Rapport.php';
+        break;
+
+    case '/rapport/creer':
+        require_once $root . '/Controller/RapportController.php';
+        (new RapportController())->creer();
+        break;
+
+    case '/rapport/voir':
+        require_once $root . '/Controller/RapportController.php';
+        (new RapportController())->voir();
+        break;
+
+    case '/rapport/changer':
+        require_once $root . '/Controller/RapportController.php';
+        (new RapportController())->changerEmployer();
         break;
 
     case '/paiement':
-        session_require_login();
-        if (!session_has_access(['employer', 'admin'])) {
-            header('Location: /login');
-            exit;
-        }
         require_once $root . '/Controller/PaiementController.php';
         (new PaiementController())->index();
+        break;
+
+    case '/paiement/confirmer':
+        require_once $root . '/Controller/PaiementController.php';
+        (new PaiementController())->confirmer();
         break;
 
     case '/paiement/ajouter':
@@ -152,16 +176,6 @@ switch ($uri) {
         }
         require_once $root . '/Controller/PaiementController.php';
         (new PaiementController())->details();
-        break;
-
-    case '/facture':
-        session_require_login();
-        if (!session_has_access(['employer', 'admin'])) {
-            header('Location: /login');
-            exit;
-        }
-        require_once $root . '/App/Controller/FactureController.php';
-        (new FactureController())->index();
         break;
 
     case '/facture/details':
@@ -201,11 +215,22 @@ switch ($uri) {
         }
         break;
 
-    case '/facture/generer':
-        if ($method === 'POST') {
-            require_once $root . '/App/Controller/FactureController.php';
-            (new FactureController())->generer();
+    case '/paiement/generer-facture':
+        $ctrl = $root . '/App/Controller/PaiementController.php';
+        if (!file_exists($ctrl)) {
+            $ctrl = $root . '/Controller/PaiementController.php';
         }
+        require_once $ctrl;
+        (new PaiementController())->genererFacture();
+        break;
+
+    case '/paiement/confirmer':
+        $ctrl = $root . '/App/Controller/PaiementController.php';
+        if (!file_exists($ctrl)) {
+            $ctrl = $root . '/Controller/PaiementController.php';
+        }
+        require_once $ctrl;
+        (new PaiementController())->confirmer();
         break;
 
     default:

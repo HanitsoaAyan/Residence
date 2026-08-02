@@ -848,3 +848,190 @@ td .montant {
         gap: 4px;
     }
 }
+
+/* ===== FORMULAIRE PAIEMENT ===== */
+.form-container {
+    background: var(--bg-card, rgba(255,255,255,0.04));
+    border: 1px solid var(--border, rgba(255,255,255,0.06));
+    border-radius: 14px;
+    padding: 30px 32px;
+    max-width: 700px;
+}
+
+.paiement-form .form-group {
+    margin-bottom: 20px;
+}
+
+.paiement-form label {
+    display: block;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.paiement-form label small {
+    text-transform: none;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0;
+}
+
+.paiement-form select,
+.paiement-form input,
+.paiement-form textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-family: inherit;
+}
+
+.paiement-form select:focus,
+.paiement-form input:focus,
+.paiement-form textarea:focus {
+    outline: none;
+    border-color: #c9a84c;
+}
+
+.paiement-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.hint {
+    display: block;
+    margin-top: 6px;
+    color: #c9a84c;
+    font-size: 0.75rem;
+}
+
+.reservation-infos {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+
+.reservation-infos.hidden {
+    display: none;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 0.85rem;
+}
+
+.info-label {
+    color: rgba(255,255,255,0.5);
+}
+
+.info-label i {
+    color: #c9a84c;
+    margin-right: 8px;
+    width: 14px;
+}
+
+.info-value {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: #c9a84c;
+    color: #0a0a0a;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #ddbb5c;
+    transform: translateY(-2px);
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+    color: #ffffff;
+    border-color: rgba(255,255,255,0.2);
+}
+
+.header-left { display: flex; flex-direction: column; }
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+.btn-invoice {
+    background: rgba(201, 168, 76, 0.1);
+    color: #c9a84c;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-invoice:hover {
+    background: rgba(201, 168, 76, 0.2);
+}
+
+.btn-invoice:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.message {
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+}
+
+.message.success {
+    background: rgba(46, 204, 113, 0.1);
+    border: 1px solid rgba(46, 204, 113, 0.2);
+    color: #2ecc71;
+}
+
+.message.error {
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

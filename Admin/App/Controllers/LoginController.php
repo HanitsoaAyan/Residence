@@ -13,11 +13,17 @@
 
         public function index()
         {
-            if (session_is_logged()) 
+           if (session_is_logged()) 
             {
                 $user = session_get_user();
                 $this->redirigerSelonSection($user['Section']);
             }
+
+            $erreur = null;
+            if (($_GET['erreur'] ?? '') === 'acces_refuse') {
+                $erreur = "Ce portail est réservé aux administrateurs.";
+            }
+
             require_once __DIR__ . '/../View/Login/Login.php';
         }
 
@@ -61,10 +67,16 @@
             header('Location: /login');
             exit;
         }
-
         private function redirigerSelonSection($section)
         {
-            header('Location: /admin/dashboard');
+            if ($section === 'admin') 
+            {
+                header('Location: /admin/dashboard');
+                exit;
+            }
+
+            session_destroy_user();
+            header('Location: /login?erreur=acces_refuse');
             exit;
         }
     }

@@ -28,9 +28,6 @@ $current_uri = $_SERVER['REQUEST_URI'];
             <a href="/admin/factures" class="<?= ($current_uri == '/admin/factures') ? 'active' : '' ?>">
                 Factures
             </a>
-            <a href="/admin/rapports" class="<?= ($current_uri == '/admin/rapports') ? 'active' : '' ?>">
-                Rapports
-            </a>
         </div>
 
         <div class="login">

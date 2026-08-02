@@ -75,6 +75,16 @@ switch ($uri)
         $controller->payer();
         break;
 
+    case '/facture/statut':
+        require_once $root . '/Controllers/FactureStatusController.php';
+        (new FactureStatusController())->verifier();
+        break;
+
+    case '/facture/detail':
+        require_once $root . '/Controllers/FactureStatusController.php';
+        (new FactureStatusController())->detail();
+        break;
+
     case '/logout':
         require_once $root . '/Core/Session.php';
         session_destroy_user();

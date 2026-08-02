@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="/Css/Login.css">
-        <title>Direction — Résidence Avotra</title>
+        <title>Direction</title>
     </head>
     <body>
         <main class="login-page">
@@ -57,7 +57,8 @@
         </main>
 
         <script>
-            function togglePw(id, btn) {
+            function togglePw(id, btn) 
+            {
                 const input = document.getElementById(id);
                 const isHidden = input.type === 'password';
                 input.type = isHidden ? 'text' : 'password';

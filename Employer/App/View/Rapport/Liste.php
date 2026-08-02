@@ -7,14 +7,13 @@ $page_title = 'Rapports';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rapports - The Avotra Residence</title>
+    <title>Rapports</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="/Css/Rapport.css">
 </head>
 <body>
-    <?php require_once APP_ROOT . '/App/View/Partials/Navbar.php'; ?>
 
     <main class="main-content">
         <div class="page-header">
@@ -28,6 +27,9 @@ $page_title = 'Rapports';
             <div class="header-right">
                 <a href="/rapport/creer" class="btn-add">
                     <i class="fas fa-pen"></i> Nouveau rapport
+                </a>
+                <a href="/rapport/selection" class="btn-change">
+                    <i class="fas fa-arrow-left"></i> Changer d'employer
                 </a>
             </div>
         </div>

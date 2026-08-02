@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS Service (
 CREATE TABLE IF NOT EXISTS Reservation (
     Id_reservation INT PRIMARY KEY ,
     CIN_client VARCHAR(30) NOT NULL,
-    Id_logement INT,
+    Id_logement INT NOT NULL,
     Date_reservation DATE,
     Date_arrivee_prevu DATE,
     Date_depart_prevu DATE,
@@ -138,23 +138,23 @@ CREATE TABLE IF NOT EXISTS Donner (
     Id_transaction INT NOT NULL,
     Date_transaction DATE,
     PRIMARY KEY (Id_paiement, Id_transaction),
-    CONSTRAINT fk_donner_paiement    FOREIGN KEY (Id_paiement)    REFERENCES Paiement(Id_paiement)          ON DELETE CASCADE,
+    CONSTRAINT fk_donner_paiement    FOREIGN KEY (Id_paiement) REFERENCES Paiement(Id_paiement) ON DELETE CASCADE,
     CONSTRAINT fk_donner_transaction FOREIGN KEY (Id_transaction) REFERENCES TransactionPaiement(Id_transaction)  ON DELETE CASCADE
 );
 
-
 CREATE TABLE IF NOT EXISTS Rapport (
-    Id_rapport INT PRIMARY KEY AUTO_INCREMENT,
+    Id_rapport   INT PRIMARY KEY AUTO_INCREMENT,
     CIN_employer VARCHAR(20) NOT NULL,
     Id_directeur INT NOT NULL,
-    Objet VARCHAR(100) NOT NULL,
-    Contenu TEXT NOT NULL,
-    Date_envoi DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    Statut ENUM('Envoyé', 'Lu') NOT NULL DEFAULT 'Envoyé',
+    Expediteur   ENUM('employer', 'directeur') NOT NULL DEFAULT 'employer',
+    Objet        VARCHAR(100) NOT NULL,
+    Contenu      TEXT NOT NULL,
+    Date_envoi   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    Statut       ENUM('Envoyé', 'Lu') NOT NULL DEFAULT 'Envoyé',
     Date_lecture DATETIME NULL,
-    CONSTRAINT fk_rapport_employer 
+    CONSTRAINT fk_rapport_employer
         FOREIGN KEY (CIN_employer) REFERENCES Employer(CIN),
-    CONSTRAINT fk_rapport_directeur 
+    CONSTRAINT fk_rapport_directeur
         FOREIGN KEY (Id_directeur) REFERENCES Directeur(Id_directeur)
 );
 

@@ -830,3 +830,78 @@ main section > a:hover::before { transform: scaleX(1); }
     transform: translateX(0);
 }
 
+/* ── BADGES NOTIFICATION ── */
+.nav-badge {
+    background: #f08080;
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+}
+.nav-badge.hidden { display: none; }
+
+.dropdown-item {
+    position: relative;
+}
+.item-badge {
+    background: #f08080;
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+.item-badge.hidden { display: none; }
+
+/* ── FACTURES DANS SIDEBAR ── */
+.facture-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+.facture-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+.facture-ref {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+}
+.facture-montant {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--off-white);
+}
+.facture-item-detail {
+    font-size: 0.82rem;
+    color: var(--text-body);
+    margin-bottom: 4px;
+}
+.facture-item-date {
+    font-size: 0.74rem;
+    color: var(--text-body);
+    opacity: 0.7;
+}
+
+.toast-facture {
+    border-color: var(--gold);
+}
