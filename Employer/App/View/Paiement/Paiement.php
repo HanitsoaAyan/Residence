@@ -213,9 +213,9 @@ if (!isset($paiements) || !is_array($paiements))
             </div>
         </main>
 
-        <script>
+                <script>
             function confirmerPaiement(id_paiement) {
-                if (!confirm('Confirmer que ce paiement a bien été reçu et le marquer comme Payé ?')) return;
+                showMessage('Confirmation en cours...', 'info');
 
                 const statutBtn = document.getElementById('btn-statut-' + id_paiement);
                 const confirmBtn = document.getElementById('btn-confirmer-' + id_paiement);
@@ -238,7 +238,6 @@ if (!isset($paiements) || !is_array($paiements))
                     if (data.success) {
                         showMessage(data.message, 'success');
 
-                        // Badge → Payé
                         if (statutBtn) {
                             const span = document.createElement('span');
                             span.className = 'status-badge status-payé';
@@ -246,10 +245,8 @@ if (!isset($paiements) || !is_array($paiements))
                             statutBtn.replaceWith(span);
                         }
 
-                        // Retirer le bouton ✓
                         if (confirmBtn) confirmBtn.remove();
 
-                        // Activer le bouton Générer facture
                         const actions = document.getElementById('actions-' + id_paiement);
                         if (actions && !document.getElementById('btn-facture-' + id_paiement)) {
                             const invBtn = document.createElement('button');
@@ -261,7 +258,7 @@ if (!isset($paiements) || !is_array($paiements))
                             actions.appendChild(invBtn);
                         }
                     } else {
-                        showMessage('Erreur : ' + (data.message || 'Échec'), 'error');
+                        showMessage('Erreur : ' + (data.message || 'Echec'), 'error');
                         if (statutBtn) {
                             statutBtn.disabled = false;
                             statutBtn.textContent = 'En attente';
@@ -280,12 +277,14 @@ if (!isset($paiements) || !is_array($paiements))
             }
 
             function genererFacture(id_paiement) {
-                if (!confirm('Générer la facture pour ce paiement ?')) return;
+                showMessage('Generation de la facture...', 'info');
 
                 const btn = document.getElementById('btn-facture-' + id_paiement);
-                const originalHtml = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-                btn.disabled = true;
+                const originalHtml = btn ? btn.innerHTML : '';
+                if (btn) {
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    btn.disabled = true;
+                }
 
                 fetch('/paiement/generer-facture', {
                     method: 'POST',
@@ -295,23 +294,27 @@ if (!isset($paiements) || !is_array($paiements))
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        showMessage('Facture générée : ' + data.reference, 'success');
+                        showMessage('Facture generee : ' + data.reference, 'success');
 
                         const cell = document.querySelector('.cell-facture-' + id_paiement);
                         if (cell) {
                             cell.innerHTML = '<span style="color: #2ecc71;"><i class="fas fa-file-invoice"></i> ' + data.reference + '</span>';
                         }
-                        btn.remove();
+                        if (btn) btn.remove();
                     } else {
-                        showMessage('Erreur : ' + data.message, 'error');
-                        btn.innerHTML = originalHtml;
-                        btn.disabled = false;
+                        showMessage('Erreur : ' + (data.message || 'Echec'), 'error');
+                        if (btn) {
+                            btn.innerHTML = originalHtml;
+                            btn.disabled = false;
+                        }
                     }
                 })
                 .catch(function () {
                     showMessage('Erreur de connexion', 'error');
-                    btn.innerHTML = originalHtml;
-                    btn.disabled = false;
+                    if (btn) {
+                        btn.innerHTML = originalHtml;
+                        btn.disabled = false;
+                    }
                 });
             }
 
@@ -322,13 +325,14 @@ if (!isset($paiements) || !is_array($paiements))
                 const div = document.createElement('div');
                 div.className = 'message ' + type;
                 div.textContent = message;
+                div.style.transition = 'opacity 0.4s';
                 container.innerHTML = '';
                 container.appendChild(div);
 
                 setTimeout(function () {
                     div.style.opacity = '0';
-                    setTimeout(function () { div.remove(); }, 500);
-                }, 5000);
+                    setTimeout(function () { div.remove(); }, 400);
+                }, 10000);
             }
         </script>
     </body>

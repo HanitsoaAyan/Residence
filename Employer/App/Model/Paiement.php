@@ -1,5 +1,4 @@
 <?php
-
     class Paiement
     {
         private $pdo;
@@ -14,7 +13,8 @@
 
         public function getAll()
         {
-            try {
+            try 
+            {
                 $stmt = $this->pdo->prepare("
                     SELECT 
                         p.*,
@@ -36,8 +36,9 @@
                 ");
                 $stmt->execute();
                 return $stmt->fetchAll(PDO::FETCH_ASSOC);
-            } catch (PDOException $e) {
-                // Log temporaire pour diagnostiquer le "Aucun paiement trouvé"
+            } 
+            catch (PDOException $e) 
+            {
                 error_log("ERREUR Paiement::getAll() -> " . $e->getMessage());
                 return [];
             }
@@ -92,11 +93,16 @@
 
         public function create($data)
         {
-            try 
-            {
+            try {
                 $this->pdo->beginTransaction();
 
                 $reference = 'PAY-' . date('Y') . '-' . str_pad(rand(1, 999999), 6, '0', STR_PAD_LEFT);
+
+                // Toujours "En attente" par défaut (sauf si le formulaire envoie autre chose)
+                $statut = $data['statut'] ?? 'En attente';
+                if ($statut === '' || $statut === null) {
+                    $statut = 'En attente';
+                }
 
                 $stmt = $this->pdo->prepare("
                     INSERT INTO Paiement (
@@ -114,7 +120,7 @@
                     $data['date'] ?? date('Y-m-d'),
                     $data['mode_paiement'],
                     $data['montant'],
-                    $data['statut'] ?? 'Payé',
+                    $statut,
                     $reference,
                     $data['commentaire'] ?? null
                 ]);
@@ -128,28 +134,29 @@
                     'id_paiement' => $id_paiement,
                     'reference' => $reference
                 ];
-            } 
-            catch (Exception $e) 
-            {
+            } catch (Exception $e) {
                 $this->pdo->rollBack();
                 return ['success' => false, 'message' => $e->getMessage()];
             }
         }
+
         public function confirmer($id_paiement)
         {
-            try 
-            {
+            try {
+                // Accepte toutes les variantes de "en attente"
                 $stmt = $this->pdo->prepare("
                     UPDATE Paiement
                     SET Statut = 'Payé'
                     WHERE Id_paiement = ?
-                    AND LOWER(Statut) IN ('en attente', 'en_attente')
+                    AND (
+                        LOWER(REPLACE(REPLACE(REPLACE(Statut, 'é', 'e'), 'É', 'e'), '_', ' ')) LIKE '%attente%'
+                        OR LOWER(Statut) IN ('en attente', 'en_attente', 'enattente')
+                    )
+                    AND LOWER(Statut) NOT LIKE '%pay%'
                 ");
                 $stmt->execute([$id_paiement]);
                 return $stmt->rowCount() > 0;
-            } 
-            catch (PDOException $e) 
-            {
+            } catch (PDOException $e) {
                 error_log('Paiement::confirmer -> ' . $e->getMessage());
                 return false;
             }

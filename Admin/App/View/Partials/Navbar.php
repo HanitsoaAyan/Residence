@@ -5,7 +5,7 @@ $current_uri = $_SERVER['REQUEST_URI'];
 <header>
     <nav class="nav">
         <div class="img">
-            <img src="/img/LogodeResidenceAvotra.png" alt="Logo">
+            <img src="/img/Aro.png" alt="Logo">
             <span class="logo-text">Residence</span>
         </div>
 

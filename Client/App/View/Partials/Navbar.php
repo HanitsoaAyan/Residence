@@ -175,7 +175,7 @@ if ($user && $user['Section'] === 'client')
 <header>
     <nav class="nav">
         <div class="img">
-            <img src="/img/LogodeResidenceAvotra.png" alt="Logo">
+            <img src="/img/Aro.png" alt="Logo">
         </div>
 
         <div class="lien">

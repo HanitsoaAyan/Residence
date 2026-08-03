@@ -116,7 +116,6 @@ $user = session_get_user();
                                 <select name="statut" required>
                                     <option value="Payé">Payé</option>
                                     <option value="En attente">En attente</option>
-                                    <option value="Échoué">Échoué</option>
                                 </select>
                             </div>
                         </div>

@@ -23,7 +23,7 @@ $user = session_get_user();
                 <span class="about-badge">
                     <i class="fas fa-hotel"></i> À propos
                 </span>
-                <h1>The Avotra Residence</h1>
+                <h1>The Aro Residence</h1>
                 <p class="about-subtitle">
                     Découvrez l'histoire et l'excellence de notre résidence
                 </p>
@@ -37,10 +37,16 @@ $user = session_get_user();
                         Notre Histoire
                     </h2>
                     <p>
-                        Nichée dans un cadre exceptionnel, The Avotra Residence vous offre 
+                        Nichée dans un cadre exceptionnel, The Aro Residence vous offre 
                         une expérience unique alliant confort, élégance et hospitalité chaleureuse. 
                         Chaque espace a été conçu pour créer des moments inoubliables pour vous, 
                         dans une atmosphère raffinée où chaque détail compte.
+                    </p>
+                    <p>
+                        Résidence Aro a été créée pour accueillir les étudiants et les travailleurs venant des différentes régions de Madagascar, 
+                        notamment des côtes, qui rencontrent des difficultés à trouver un logement fiable et sécurisé à Antananarivo. 
+                        Notre objectif est d'offrir un environnement paisible, sécurisé et accueillant afin que chacun puisse se concentrer 
+                        sur ses études ou son travail en toute sérénité.
                     </p>
                     <p>
                         Fondée avec la passion de l'accueil et le souci du détail, notre résidence 
@@ -56,7 +62,6 @@ $user = session_get_user();
                 </div>
             </div>
 
-            <!-- Nos Valeurs -->
             <div class="about-values">
                 <h2>
                     <i class="fas fa-gem"></i>

@@ -19,8 +19,8 @@ if ($user && $user['Section'] === 'directeur') {
 
 <header class="dir-header">
     <div class="dir-header-logo">
-        <img src="/img/LogodeResidenceAvotra.png" alt="Logo">
-        <span>Résidence Avotra </span>
+        <img src="/img/Aro.png" alt="Logo">
+        <span>Résidence Aro </span>
     </div>
 
     <nav class="dir-nav">

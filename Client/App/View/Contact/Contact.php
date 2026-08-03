@@ -43,7 +43,7 @@ $user = session_get_user();
                         </div>
                         <div class="contact-detail">
                             <span class="contact-label">Nom</span>
-                            <span class="contact-value">The Avotra Residence</span>
+                            <span class="contact-value">The Aro Residence</span>
                         </div>
                     </div>
 
@@ -63,7 +63,7 @@ $user = session_get_user();
                         </div>
                         <div class="contact-detail">
                             <span class="contact-label">Email</span>
-                            <span class="contact-value">contact@avotra-residence.com</span>
+                            <span class="contact-value">contact@aro-residence.com</span>
                         </div>
                     </div>
 
@@ -110,7 +110,7 @@ $user = session_get_user();
                             <div class="receptionist-details">
                                 <span class="receptionist-name">Rakoto Jean</span>
                                 <span class="receptionist-phone">+261 34 20 296 02</span>
-                                <span class="receptionist-email">reception@avotra-residence.com</span>
+                                <span class="receptionist-email">jeanrakoto@gmail.com</span>
                             </div>
                         </div>
                     </div>

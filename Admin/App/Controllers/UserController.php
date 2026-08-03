@@ -13,7 +13,8 @@
         public function index()
         {
             session_require_login();
-            if (!session_has_access(['admin'])) {
+            if (!session_has_access(['admin'])) 
+            {
                 header('Location: /login');
                 exit;
             }
@@ -85,13 +86,15 @@
             }
 
             $id = $_GET['id'] ?? null;
-            if (!$id) {
+            if (!$id) 
+            {
                 header('Location: /admin/users');
                 exit;
             }
 
             $user = $this->userModel->getById($id);
-            if (!$user) {
+            if (!$user) 
+            {
                 header('Location: /admin/users');
                 exit;
             }
@@ -107,19 +110,24 @@
                 $section = $_POST['section'] ?? '';
                 $password = $_POST['password'] ?? '';
 
-                if (empty($nom) || empty($prenom) || empty($email) || empty($section)) {
+                if (empty($nom) || empty($prenom) || empty($email) || empty($section)) 
+                {
                     $erreur = "Veuillez remplir tous les champs obligatoires.";
                 } 
-                elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) 
+                {
                     $erreur = "Email invalide.";
                 } 
-                else {
+                else 
+                {
                     $result = $this->userModel->update($id, $nom, $prenom, $email, $section, $password);
-                    if ($result) {
+                    if ($result) 
+                    {
                         $succes = "Utilisateur modifié avec succès.";
                         $user = $this->userModel->getById($id);
                     } 
-                    else {
+                    else 
+                    {
                         $erreur = "Erreur lors de la modification.";
                     }
                 }
@@ -133,41 +141,41 @@
             header('Content-Type: application/json');
             session_require_login();
 
-            if (!session_has_access(['admin'])) {
+            if (!session_has_access(['admin'])) 
+            {
                 echo json_encode(['success' => false, 'message' => 'Non autorisé']);
                 return;
             }
 
             $id = $_POST['id'] ?? null;
-            if (!$id) {
+            if (!$id) 
+            {
                 echo json_encode(['success' => false, 'message' => 'ID manquant']);
                 return;
             }
 
             $user = $this->userModel->getById($id);
-            if (!$user) {
+            if (!$user) 
+            {
                 echo json_encode(['success' => false, 'message' => 'Utilisateur non trouvé']);
                 return;
             }
 
-            // Empêcher la suppression de l'admin connecté
             $current = session_get_user();
-            if ($current['Id_user'] == $id) {
+            if ($current['Id_user'] == $id) 
+            {
                 echo json_encode(['success' => false, 'message' => 'Vous ne pouvez pas supprimer votre propre compte']);
                 return;
             }
 
-            // Empêcher la suppression des comptes "normaux" (client)
-            if ($user['Section'] === 'client') {
-                echo json_encode(['success' => false, 'message' => 'Les comptes clients ne peuvent pas être supprimés par l\'admin']);
-                return;
-            }
-
             $result = $this->userModel->delete($id);
-            if ($result) {
-                echo json_encode(['success' => true, 'message' => 'Utilisateur supprimé']);
-            } else {
-                echo json_encode(['success' => false, 'message' => 'Erreur lors de la suppression']);
+            if (!empty($result['ok'])) 
+            {
+                echo json_encode(['success' => true, 'message' => $result['message']]);
+            } 
+            else 
+            {
+                echo json_encode(['success' => false, 'message' => $result['message'] ?? 'Erreur lors de la suppression']);
             }
         }
     }
